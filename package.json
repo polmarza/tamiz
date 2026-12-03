@@ -1,0 +1,10 @@
+{
+  "name": "tamiz",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "simetria": "node pruebas/simetria.mjs",
+    "panel": "node pruebas/panel.mjs"
+  }
+}

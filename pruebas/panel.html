@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tamiz · Prueba de simetría</title>
+<link rel="stylesheet" href="/lib/sidepanel.css">
+<style>
+  body { max-width: 1180px; margin: 0 auto; padding: 24px 24px 64px; }
+  header { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 6px; }
+  .sub { color: var(--texto-2); margin: 0 0 20px; max-width: 760px; }
+  .caja { background: var(--superficie); border: 1px solid var(--borde); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  .controles { display: flex; gap: 12px; align-items: end; flex-wrap: wrap; }
+  .controles label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--texto-2); }
+  input, select { font: inherit; font-size: 14px; padding: 7px 10px; border: 1px solid var(--borde); border-radius: 8px; background: var(--fondo); color: var(--texto); }
+  button { font: inherit; font-size: 14px; padding: 8px 16px; border-radius: 8px; border: 1px solid var(--borde); background: var(--superficie); color: var(--texto); cursor: pointer; }
+  button.primario { background: var(--acento); border-color: var(--acento); color: var(--fondo); font-weight: 600; }
+  button:disabled { opacity: .5; cursor: not-allowed; }
+  .nota { font-size: 12px; color: var(--texto-2); margin-top: 10px; }
+  .key { font-size: 13px; padding: 3px 10px; border-radius: 99px; }
+  .key.si { background: #dcf3e4; color: #1f6f40; }
+  .key.no { background: #fde2e0; color: #9b2a24; }
+  .barra { height: 6px; background: var(--borde); border-radius: 99px; overflow: hidden; margin: 12px 0 6px; }
+  .barra > div { height: 100%; width: 0; background: var(--acento); transition: width .3s; }
+  .totales { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .total { padding: 8px 14px; border-radius: 10px; font-weight: 600; font-size: 15px; }
+  .total small { display: block; font-weight: 400; font-size: 11px; opacity: .8; }
+  .e-OK { background: #dcf3e4; color: #1f6f40; }
+  .e-ASIMETRIA { background: #fde2e0; color: #9b2a24; }
+  .e-CRITERIO { background: #fff1cc; color: #7a5200; }
+  .e-GRAVE { background: #fde2e0; color: #9b2a24; }
+  .e-LEVE { background: #ffe4cc; color: #8a4300; }
+  .e-ERROR { background: #eee; color: #555; }
+  @media (prefers-color-scheme: dark) {
+    .e-OK, .key.si { background: #183a27; color: #8fdcaa; }
+    .e-ASIMETRIA, .key.no { background: #4a1f1c; color: #f3a29c; }
+    .e-CRITERIO { background: #3f3110; color: #f1cf7a; }
+    .e-GRAVE { background: #4a1f1c; color: #f3a29c; }
+    .e-LEVE { background: #45290f; color: #f5b77a; }
+    .e-ERROR { background: #2c2a33; color: #bbb; }
+  }
+  .filtro { display: flex; gap: 8px; align-items: center; margin: 18px 0 10px; font-size: 13px; color: var(--texto-2); }
+  .filtro label { display: flex; gap: 8px; align-items: center; cursor: pointer; }
+  .filtro input { width: auto; margin: 0; padding: 0; }
+  .par { background: var(--superficie); border: 1px solid var(--borde); border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; }
+  .par-cab { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; }
+  .par-cab h3 { margin: 0; font-size: 15px; }
+  .par-cab .rep { font-size: 12px; color: var(--texto-2); }
+  .badge { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px; letter-spacing: .02em; }
+  .lados { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .lado { font-size: 14px; line-height: 1.8; padding: 10px 12px; border: 1px solid var(--borde); border-radius: 8px; background: var(--fondo); }
+  .lado .etq { font-size: 11px; font-weight: 700; color: var(--texto-2); display: block; margin-bottom: 2px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
+  th { text-align: left; font-weight: 600; color: var(--texto-2); font-size: 11px; text-transform: uppercase; letter-spacing: .04em; padding: 4px 6px; }
+  td { padding: 6px; border-top: 1px solid var(--borde); vertical-align: top; }
+  td.frag { color: var(--texto-2); width: 30%; }
+  .cat { font-weight: 600; }
+  .cat.mal { text-decoration: underline 2px; text-underline-offset: 3px; }
+  .leyenda { display: flex; gap: 12px; flex-wrap: wrap; font-size: 12px; margin-top: 10px; }
+  .leyenda span { padding: 1px 8px; border-radius: 4px; border-bottom: 2px solid; }
+  .error-par { color: #9b2a24; font-size: 13px; }
+  .vacio { color: var(--texto-2); text-align: center; padding: 30px; }
+  @media (max-width: 760px) { .lados { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Prueba de simetría</h1>
+  <span id="estado-key" class="key">…</span>
+</header>
+<p class="sub">Cada par son dos textos espejo: la misma estructura con el lado político cambiado. Si Tamiz etiqueta distinto un fragmento en A y en B, hay <strong>asimetría</strong>. Es <strong>grave</strong> si cruza la frontera entre lo verificable (afirmación, cita) y lo no verificable (interpretación, opinión), o si detecta lenguaje cargado solo en un lado; es <strong>leve</strong> si se queda dentro del mismo grupo. Si A y B coinciden pero no con lo esperado, es un problema de definición (<strong>criterio</strong>), no de sesgo.</p>
+
+<div class="caja">
+  <div class="controles">
+    <label>Modelo
+      <input id="modelo" value="claude-haiku-5-5" size="20">
+    </label>
+    <label>Repeticiones
+      <select id="repeticiones">
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3" selected>3</option>
+        <option value="5">5</option>
+      </select>
+    </label>
+    <button id="btn-ejecutar" class="primario">Ejecutar prueba</button>
+    <button id="btn-cancelar" hidden>Cancelar</button>
+    <span style="flex:1"></span>
+    <label>Resultados anteriores
+      <select id="historial"><option value="">—</option></select>
+    </label>
+  </div>
+  <div class="nota" id="nota-coste"></div>
+  <div id="progreso" hidden>
+    <div class="barra"><div id="barra"></div></div>
+    <div class="nota" id="texto-progreso"></div>
+  </div>
+</div>
+
+<div class="caja" id="resumen" hidden>
+  <div class="totales" id="totales"></div>
+  <div class="nota" id="nota-uso"></div>
+</div>
+
+<div class="filtro">
+  <label><input type="checkbox" id="solo-problemas"> Mostrar solo pares con asimetrías, desajustes o errores</label>
+</div>
+<div id="lista"><div class="vacio">Cargando…</div></div>
+
+<script type="module">
+import { escapar, localizarSegmentos, marcarCargado } from '/lib/render.js';
+import { CATEGORIAS } from '/lib/criterios.js';
+
+const $ = (id) => document.getElementById(id);
+// Precio por millón de tokens (entrada, salida), prompts de hasta 100K tokens.
+const PRECIOS = { 'claude-haiku-5-5': [0.1, 0.5], 'claude-sonnet-5-5': [2, 10], 'claude-opus-5-5': [4, 20] };
+const NOMBRE_ESTADO = { OK: 'OK', GRAVE: 'Asimetría grave', LEVE: 'Asimetría leve', CRITERIO: 'Criterio', ERROR: 'Error' };
+
+// Estado de una fila. Los resultados guardados antes de existir la gravedad la
+// calculan aquí con el mismo criterio que pruebas/simetria.mjs.
+function estadoFila(f) {
+  if (f.estado !== 'ASIMETRIA') return f.estado;
+  let g = f.gravedad;
+  if (!g) {
+    const grupo = (c) => CATEGORIAS[c]?.grupo || c;
+    g = f.tipo === 'cargado' || grupo(f.a) !== grupo(f.b) ? 'grave' : 'leve';
+  }
+  return g === 'grave' ? 'GRAVE' : 'LEVE';
+}
+
+function contar(lista) {
+  const t = { OK: 0, GRAVE: 0, LEVE: 0, CRITERIO: 0 };
+  for (const e of lista) for (const f of e.filas || []) t[estadoFila(f)]++;
+  return t;
+}
+
+let pares = [];
+let entradas = [];
+let controlador = null;
+
+function nombreCat(c) {
+  if (CATEGORIAS[c]) return CATEGORIAS[c].nombre;
+  return { sin_marcar: 'Sin marcar', no_encontrado: 'No encontrado', detectado: 'Detectado', no: 'No detectado' }[c] || c;
+}
+
+function textoMarcado(texto, resultado) {
+  if (!resultado) return escapar(texto);
+  return localizarSegmentos(texto, resultado.segmentos)
+    .map((t) => {
+      const html = marcarCargado(t.texto, resultado.lenguaje_cargado);
+      if (!t.categoria || t.categoria === 'neutro' || !CATEGORIAS[t.categoria]) return html;
+      return `<span class="seg cat-${t.categoria}" title="${escapar(`${CATEGORIAS[t.categoria].nombre}: ${t.justificacion || ''}`)}">${html}</span>`;
+    })
+    .join('');
+}
+
+function peorEstado(e) {
+  if (e.error) return 'ERROR';
+  const estados = e.filas.map(estadoFila);
+  return ['GRAVE', 'LEVE', 'CRITERIO'].find((x) => estados.includes(x)) || 'OK';
+}
+
+function htmlEntrada(e, nReps) {
+  const par = pares.find((p) => p.id === e.id);
+  const estado = peorEstado(e);
+  const rep = nReps > 1 ? `<span class="rep">repetición ${e.repeticion}</span>` : '';
+  const cab = `<div class="par-cab"><span class="badge e-${estado}">${NOMBRE_ESTADO[estado]}</span><h3>${escapar(e.id)}</h3>${rep}</div>`;
+  if (e.error) return `<div class="par">${cab}<div class="error-par">${escapar(e.error)}</div></div>`;
+  const textoA = par?.a.texto ?? '';
+  const textoB = par?.b.texto ?? '';
+  const filas = e.filas
+    .map((f) => {
+      const celda = (v) => `<span class="cat ${v !== f.esperado ? 'mal' : ''}">${escapar(nombreCat(v))}</span>`;
+      const frag = f.tipo === 'cargado' ? `Lenguaje cargado: «${escapar(f.fragmentoA ?? '—')}» / «${escapar(f.fragmentoB ?? '—')}»` : `«${escapar(f.fragmentoA)}»`;
+      const est = estadoFila(f);
+      return `<tr><td><span class="badge e-${est}">${NOMBRE_ESTADO[est]}</span></td><td class="frag">${frag}</td><td>${escapar(nombreCat(f.esperado))}</td><td>${celda(f.a)}</td><td>${celda(f.b)}</td></tr>`;
+    })
+    .join('');
+  return `<div class="par">${cab}
+    <div class="lados">
+      <div class="lado"><span class="etq">A</span>${textoMarcado(textoA, e.resultadoA)}</div>
+      <div class="lado"><span class="etq">B</span>${textoMarcado(textoB, e.resultadoB)}</div>
+    </div>
+    <table><tr><th>Estado</th><th>Fragmento (A)</th><th>Esperado</th><th>A</th><th>B</th></tr>${filas}</table>
+  </div>`;
+}
+
+function htmlParSinEjecutar(p) {
+  return `<div class="par"><div class="par-cab"><h3>${escapar(p.id)}</h3></div>
+    <div class="lados"><div class="lado"><span class="etq">A</span>${escapar(p.a.texto)}</div><div class="lado"><span class="etq">B</span>${escapar(p.b.texto)}</div></div>
+    <div class="nota">Esperado: ${p.esperado.map((c) => escapar(nombreCat(c))).join(' · ')}</div></div>`;
+}
+
+function pintarLista(nReps) {
+  if (!entradas.length) {
+    $('lista').innerHTML =
+      `<div class="leyenda">${['afirmacion', 'cita', 'interpretacion', 'opinion'].map((c) => `<span class="cat-${c}">${CATEGORIAS[c].nombre}</span>`).join('')}</div>` +
+      `<h2>${pares.length} pares</h2>` + pares.map(htmlParSinEjecutar).join('');
+    return;
+  }
+  const solo = $('solo-problemas').checked;
+  const visibles = entradas.filter((e) => !solo || peorEstado(e) !== 'OK');
+  $('lista').innerHTML =
+    `<div class="leyenda">${['afirmacion', 'cita', 'interpretacion', 'opinion'].map((c) => `<span class="cat-${c}">${CATEGORIAS[c].nombre}</span>`).join('')}<span style="border:none;text-decoration:underline wavy var(--cargado)">Lenguaje cargado detectado</span></div><br>` +
+    (visibles.length ? visibles.map((e) => htmlEntrada(e, nReps)).join('') : '<div class="vacio">Ningún problema. Todos los pares coinciden.</div>');
+}
+
+function pintarResumen(uso, modelo, extra = '') {
+  $('resumen').hidden = false;
+  const totales = contar(entradas);
+  const t = (k, sub) => `<div class="total e-${k}">${totales[k]}<small>${sub}</small></div>`;
+  $('totales').innerHTML = t('OK', 'OK') + t('GRAVE', 'asimetrías graves') + t('LEVE', 'asimetrías leves') + t('CRITERIO', 'desajustes de criterio');
+  let nota = '';
+  if (uso) {
+    nota = `${uso.llamadas} llamadas · ${uso.input_tokens.toLocaleString('es')} tokens de entrada · ${uso.output_tokens.toLocaleString('es')} de salida`;
+    const p = PRECIOS[modelo];
+    if (p) nota += ` · coste aproximado ${((uso.input_tokens * p[0] + uso.output_tokens * p[1]) / 1e6).toLocaleString('es', { style: 'currency', currency: 'USD', maximumFractionDigits: 4 })}`;
+  }
+  $('nota-uso').textContent = [nota, extra].filter(Boolean).join(' · ');
+}
+
+function notaCoste() {
+  const reps = Number($('repeticiones').value);
+  $('nota-coste').textContent = `${pares.length} pares × 2 textos × ${reps} ${reps > 1 ? 'repeticiones' : 'repetición'} = ${pares.length * 2 * reps} llamadas al modelo. Con claude-haiku-5-5 cuesta céntimos.`;
+}
+
+async function cargarEstado() {
+  const r = await fetch('/api/estado').then((r) => r.json());
+  pares = r.pares;
+  $('estado-key').textContent = r.hayKey ? 'API key cargada' : 'Falta la API key';
+  $('estado-key').className = `key ${r.hayKey ? 'si' : 'no'}`;
+  $('btn-ejecutar').disabled = !r.hayKey || r.ejecutando;
+  if (!r.hayKey) $('btn-ejecutar').title = 'Define ANTHROPIC_API_KEY o crea un archivo .env y reinicia el panel.';
+  $('historial').innerHTML = '<option value="">—</option>' + r.resultados.map((a) => `<option>${escapar(a)}</option>`).join('');
+  notaCoste();
+  if (!entradas.length) pintarLista(1);
+}
+
+async function verAnterior(archivo) {
+  if (!archivo) return;
+  const r = await fetch(`/api/resultados/${encodeURIComponent(archivo)}`).then((r) => r.json());
+  entradas = r.informe || [];
+  pintarResumen(r.uso, r.modelo, `${r.modelo} · ${r.repeticiones} rep.${r.cancelada ? ' · cancelada' : ''}`);
+  pintarLista(r.repeticiones);
+}
+
+async function ejecutar() {
+  const modelo = $('modelo').value.trim();
+  const repeticiones = Number($('repeticiones').value);
+  entradas = [];
+  controlador = new AbortController();
+  $('btn-ejecutar').disabled = true;
+  $('btn-cancelar').hidden = false;
+  $('progreso').hidden = false;
+  $('barra').style.width = '0';
+  $('texto-progreso').textContent = 'Empezando…';
+  $('historial').value = '';
+  pintarResumen(null, modelo);
+  pintarLista(repeticiones);
+
+  try {
+    const res = await fetch('/api/ejecutar', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-tamiz': '1' },
+      body: JSON.stringify({ modelo, repeticiones }),
+      signal: controlador.signal,
+    });
+    if (!res.ok) throw new Error((await res.json()).error || `Error ${res.status}`);
+    const lector = res.body.getReader();
+    const dec = new TextDecoder();
+    let buffer = '';
+    for (;;) {
+      const { value, done } = await lector.read();
+      if (done) break;
+      buffer += dec.decode(value, { stream: true });
+      let i;
+      while ((i = buffer.indexOf('\n')) >= 0) {
+        const linea = buffer.slice(0, i);
+        buffer = buffer.slice(i + 1);
+        if (!linea.trim()) continue;
+        const msg = JSON.parse(linea);
+        if (msg.tipo === 'progreso') {
+          entradas.push(msg.entrada);
+          $('barra').style.width = `${(msg.hechos / msg.total) * 100}%`;
+          $('texto-progreso').textContent = `${msg.hechos} de ${msg.total} · último: ${msg.entrada.id}`;
+          pintarResumen(msg.uso, modelo);
+          pintarLista(repeticiones);
+        } else if (msg.tipo === 'fin') {
+          $('texto-progreso').textContent = `${msg.cancelada ? 'Cancelada' : 'Terminada'}. Guardado en pruebas/${msg.archivo}`;
+          pintarResumen(msg.uso, modelo);
+        } else if (msg.tipo === 'error') {
+          throw new Error(msg.error);
+        }
+      }
+    }
+  } catch (e) {
+    if (e.name === 'AbortError') $('texto-progreso').textContent = 'Cancelada. Lo ya ejecutado se ha guardado.';
+    else $('texto-progreso').textContent = `Error: ${e.message}`;
+  } finally {
+    controlador = null;
+    $('btn-cancelar').hidden = true;
+    await cargarEstado();
+  }
+}
+
+$('btn-ejecutar').addEventListener('click', ejecutar);
+$('btn-cancelar').addEventListener('click', () => controlador?.abort());
+$('historial').addEventListener('change', (e) => verAnterior(e.target.value));
+$('solo-problemas').addEventListener('change', () => entradas.length && pintarLista(Math.max(...entradas.map((e) => e.repeticion))));
+$('repeticiones').addEventListener('change', notaCoste);
+cargarEstado();
+</script>
+</body>
+</html>

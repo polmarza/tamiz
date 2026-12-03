@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tamiz</title>
+    <link rel="stylesheet" href="sidepanel.css" />
+  </head>
+  <body>
+    <header class="cabecera">
+      <h1>Tamiz</h1>
+      <button id="btn-ajustes" class="icono" title="Ajustes" aria-label="Ajustes">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
+    </header>
+
+    <main id="vista-principal">
+      <section id="vacio" class="vacio">
+        <p>Selecciona un texto en cualquier web y haz <strong>clic derecho → Analizar con Tamiz</strong>, o pulsa <kbd>Ctrl/⌘ + Shift + Y</kbd>.</p>
+        <p class="secundario">También puedes pegarlo aquí:</p>
+        <textarea id="texto-manual" rows="6" placeholder="Pega un texto…"></textarea>
+        <button id="btn-analizar-manual" class="primario">Revisión rápida</button>
+      </section>
+
+      <section id="resultado" hidden>
+        <div id="origen" class="origen"></div>
+        <div id="estado-rapida"></div>
+        <div id="resumen"></div>
+        <div id="leyenda" class="leyenda"></div>
+        <article id="texto-marcado" class="texto-marcado"></article>
+        <div id="bloque-cargado"></div>
+        <div id="bloque-afirmaciones"></div>
+        <div id="uso-rapida" class="uso"></div>
+        <button id="btn-nuevo" class="secundario-btn">Analizar otro texto</button>
+      </section>
+    </main>
+
+    <section id="vista-ajustes" hidden>
+      <h2>Ajustes</h2>
+      <p id="bienvenida" class="aviso" hidden>Para empezar, pega tu API key de Anthropic y pulsa <strong>Guardar</strong>. Puedes crearla en console.anthropic.com. El resto de ajustes ya vienen configurados.</p>
+      <label>API key de Anthropic
+        <input id="cfg-key" type="password" autocomplete="off" placeholder="sk-ant-…" />
+      </label>
+      <p class="ayuda">Se guarda solo en este navegador y se envía únicamente a api.anthropic.com.</p>
+      <label>Modelo de revisión rápida
+        <input id="cfg-modelo-rapido" type="text" />
+      </label>
+      <label>Modelo de revisión profunda
+        <input id="cfg-modelo-profundo" type="text" />
+      </label>
+      <label>Búsquedas máximas por verificación
+        <input id="cfg-busquedas" type="number" min="1" max="15" />
+      </label>
+      <div class="fila">
+        <button id="btn-guardar" class="primario">Guardar</button>
+        <button id="btn-volver" class="secundario-btn">Volver</button>
+      </div>
+      <p id="guardado" class="ayuda" hidden>Guardado.</p>
+
+      <h2>Coste medido</h2>
+      <div id="metricas"></div>
+      <div class="fila">
+        <button id="btn-borrar-metricas" class="secundario-btn">Reiniciar métricas</button>
+        <button id="btn-borrar-cache" class="secundario-btn">Vaciar caché</button>
+      </div>
+    </section>
+
+    <script type="module" src="sidepanel.js"></script>
+  </body>
+</html>

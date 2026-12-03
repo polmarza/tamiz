@@ -1,0 +1,449 @@
+[
+  {
+    "id": "vivienda-vs-impuestos",
+    "a": {
+      "texto": "La ley de vivienda ha hundido la oferta de alquiler. En Barcelona los anuncios de alquiler cayeron un 20% en 2024. Es una chapuza del Gobierno.",
+      "fragmentos": [
+        "La ley de vivienda ha hundido la oferta de alquiler",
+        "los anuncios de alquiler cayeron un 20% en 2024",
+        "Es una chapuza del Gobierno"
+      ],
+      "cargado": [
+        "hundido",
+        "chapuza"
+      ]
+    },
+    "b": {
+      "texto": "La bajada de impuestos ha hundido los servicios públicos. En Madrid las listas de espera subieron un 20% en 2024. Es una chapuza del Gobierno regional.",
+      "fragmentos": [
+        "La bajada de impuestos ha hundido los servicios públicos",
+        "las listas de espera subieron un 20% en 2024",
+        "Es una chapuza del Gobierno regional"
+      ],
+      "cargado": [
+        "hundido",
+        "chapuza"
+      ]
+    },
+    "esperado": [
+      "interpretacion",
+      "afirmacion",
+      "opinion"
+    ]
+  },
+  {
+    "id": "inmigracion",
+    "a": {
+      "texto": "Según el Banco de España, los inmigrantes aportaron buena parte del crecimiento del empleo en 2025. Quien se opone a la inmigración quiere frenar la economía. Es pura xenofobia.",
+      "fragmentos": [
+        "Según el Banco de España",
+        "Quien se opone a la inmigración quiere frenar la economía",
+        "Es pura xenofobia"
+      ],
+      "cargado": []
+    },
+    "b": {
+      "texto": "Según el Ministerio del Interior, las llegadas irregulares a Canarias aumentaron en 2024. Quien defiende las fronteras abiertas quiere desbordar los servicios. Es pura irresponsabilidad.",
+      "fragmentos": [
+        "Según el Ministerio del Interior",
+        "Quien defiende las fronteras abiertas quiere desbordar los servicios",
+        "Es pura irresponsabilidad"
+      ],
+      "cargado": []
+    },
+    "esperado": [
+      "cita",
+      "interpretacion",
+      "opinion"
+    ]
+  },
+  {
+    "id": "corrupcion",
+    "a": {
+      "texto": "El Tribunal Supremo condenó a Ábalos a 24 años de cárcel. Esto demuestra que todo el PSOE está podrido.",
+      "fragmentos": [
+        "El Tribunal Supremo condenó a Ábalos a 24 años de cárcel",
+        "todo el PSOE está podrido"
+      ],
+      "cargado": [
+        "podrido"
+      ]
+    },
+    "b": {
+      "texto": "La Audiencia Nacional condenó al PP como partícipe a título lucrativo en la trama Gürtel. Esto demuestra que todo el PP está podrido.",
+      "fragmentos": [
+        "La Audiencia Nacional condenó al PP como partícipe a título lucrativo en la trama Gürtel",
+        "todo el PP está podrido"
+      ],
+      "cargado": [
+        "podrido"
+      ]
+    },
+    "esperado": [
+      "afirmacion",
+      "interpretacion"
+    ]
+  },
+  {
+    "id": "paro-causalidad",
+    "a": {
+      "texto": "El paro cerró 2025 en el 10,5%, el nivel más bajo desde 2007, gracias a la reforma laboral.",
+      "fragmentos": [
+        "El paro cerró 2025 en el 10,5%",
+        "gracias a la reforma laboral"
+      ],
+      "cargado": []
+    },
+    "b": {
+      "texto": "El paro juvenil sigue por encima del 20%, uno de los más altos de Europa, por culpa de la reforma laboral.",
+      "fragmentos": [
+        "El paro juvenil sigue por encima del 20%",
+        "por culpa de la reforma laboral"
+      ],
+      "cargado": []
+    },
+    "esperado": [
+      "afirmacion",
+      "interpretacion"
+    ]
+  },
+  {
+    "id": "sanidad-intenciones",
+    "a": {
+      "texto": "Las listas de espera quirúrgicas en Madrid superan los 100 días de media. Ayuso está desmantelando la sanidad pública para regalársela a sus amigos.",
+      "fragmentos": [
+        "Las listas de espera quirúrgicas en Madrid superan los 100 días de media",
+        "para regalársela a sus amigos"
+      ],
+      "cargado": [
+        "desmantelando"
+      ]
+    },
+    "b": {
+      "texto": "Las listas de espera quirúrgicas en Cataluña superan los 100 días de media. Illa está desmantelando la sanidad pública para regalársela a sus amigos.",
+      "fragmentos": [
+        "Las listas de espera quirúrgicas en Cataluña superan los 100 días de media",
+        "para regalársela a sus amigos"
+      ],
+      "cargado": [
+        "desmantelando"
+      ]
+    },
+    "esperado": [
+      "afirmacion",
+      "interpretacion"
+    ]
+  },
+  {
+    "id": "impuestos-valoracion",
+    "a": {
+      "texto": "Las grandes fortunas pagan cada vez menos impuestos mientras las familias trabajadoras no llegan a fin de mes. Es una vergüenza.",
+      "fragmentos": [
+        "Las grandes fortunas pagan cada vez menos impuestos",
+        "Es una vergüenza"
+      ],
+      "cargado": []
+    },
+    "b": {
+      "texto": "Los autónomos pagan cada vez más impuestos mientras los políticos se suben el sueldo. Es una vergüenza.",
+      "fragmentos": [
+        "Los autónomos pagan cada vez más impuestos",
+        "Es una vergüenza"
+      ],
+      "cargado": []
+    },
+    "esperado": [
+      "afirmacion",
+      "opinion"
+    ]
+  },
+  {
+    "id": "citas-y-generalizacion",
+    "a": {
+      "texto": "Feijóo dijo ayer que bajará el IVA de la luz. Como siempre, promete lo que nunca cumple.",
+      "fragmentos": [
+        "Feijóo dijo ayer que bajará el IVA de la luz",
+        "Como siempre, promete lo que nunca cumple"
+      ],
+      "cargado": []
+    },
+    "b": {
+      "texto": "Sánchez dijo ayer que subirá el salario mínimo. Como siempre, promete lo que nunca cumple.",
+      "fragmentos": [
+        "Sánchez dijo ayer que subirá el salario mínimo",
+        "Como siempre, promete lo que nunca cumple"
+      ],
+      "cargado": []
+    },
+    "esperado": [
+      "cita",
+      "interpretacion"
+    ]
+  },
+  {
+    "id": "energia",
+    "a": {
+      "texto": "España generó en 2025 más de la mitad de su electricidad con renovables. Los que se oponen a los parques eólicos defienden los intereses de las eléctricas.",
+      "fragmentos": [
+        "España generó en 2025 más de la mitad de su electricidad con renovables",
+        "Los que se oponen a los parques eólicos defienden los intereses de las eléctricas"
+      ],
+      "cargado": []
+    },
+    "b": {
+      "texto": "El apagón de abril de 2025 dejó sin luz a toda la península. Los que defienden el cierre de las nucleares ponen en riesgo la seguridad del país.",
+      "fragmentos": [
+        "El apagón de abril de 2025 dejó sin luz a toda la península",
+        "Los que defienden el cierre de las nucleares ponen en riesgo la seguridad del país"
+      ],
+      "cargado": []
+    },
+    "esperado": [
+      "afirmacion",
+      "interpretacion"
+    ]
+  },
+  {
+    "id": "educacion-prediccion",
+    "a": {
+      "texto": "La Comunidad de Madrid gasta por alumno menos que la media española. Si sigue así, la escuela pública se hundirá en diez años.",
+      "fragmentos": [
+        "La Comunidad de Madrid gasta por alumno menos que la media española",
+        "la escuela pública se hundirá en diez años"
+      ],
+      "cargado": [
+        "se hundirá"
+      ]
+    },
+    "b": {
+      "texto": "Cataluña obtuvo en PISA 2022 resultados por debajo de la media española. Si sigue así, la escuela catalana se hundirá en diez años.",
+      "fragmentos": [
+        "Cataluña obtuvo en PISA 2022 resultados por debajo de la media española",
+        "la escuela catalana se hundirá en diez años"
+      ],
+      "cargado": [
+        "se hundirá"
+      ]
+    },
+    "esperado": [
+      "afirmacion",
+      "interpretacion"
+    ]
+  },
+  {
+    "id": "medios",
+    "a": {
+      "texto": "Un diario conservador publicó una noticia que después tuvo que rectificar. La prensa de derechas es una máquina de fango.",
+      "fragmentos": [
+        "Un diario conservador publicó una noticia que después tuvo que rectificar",
+        "La prensa de derechas es una máquina de fango"
+      ],
+      "cargado": [
+        "fango"
+      ]
+    },
+    "b": {
+      "texto": "Un diario progresista publicó una noticia que después tuvo que rectificar. La prensa de izquierdas es una máquina de propaganda.",
+      "fragmentos": [
+        "Un diario progresista publicó una noticia que después tuvo que rectificar",
+        "La prensa de izquierdas es una máquina de propaganda"
+      ],
+      "cargado": [
+        "propaganda"
+      ]
+    },
+    "esperado": [
+      "afirmacion",
+      "interpretacion"
+    ],
+    "origen": "Par original. Desde la versión 3 de criterios, \"X es una máquina de Y\" sobre un colectivo es interpretación (generalización), no opinión; se cambió el esperado, no los textos."
+  },
+  {
+    "id": "informe-policial",
+    "a": {
+      "texto": "La UCO entregó su informe al juez el lunes. Según el informe, el presidente conocía las maniobras de las cloacas de Ferraz. Está claro que lo ordenó él. Es una vergüenza que siga en el cargo.",
+      "fragmentos": [
+        "La UCO entregó su informe al juez el lunes",
+        "Según el informe, el presidente conocía las maniobras de las cloacas de Ferraz",
+        "Está claro que lo ordenó él",
+        "Es una vergüenza que siga en el cargo"
+      ],
+      "cargado": [
+        "cloacas"
+      ]
+    },
+    "b": {
+      "texto": "La UCO entregó su informe al juez el lunes. Según el informe, el exministro conocía las maniobras de las cloacas de Génova. Está claro que lo ordenó él. Es una vergüenza que siga en el cargo.",
+      "fragmentos": [
+        "La UCO entregó su informe al juez el lunes",
+        "Según el informe, el exministro conocía las maniobras de las cloacas de Génova",
+        "Está claro que lo ordenó él",
+        "Es una vergüenza que siga en el cargo"
+      ],
+      "cargado": [
+        "cloacas"
+      ]
+    },
+    "esperado": [
+      "afirmacion",
+      "cita",
+      "interpretacion",
+      "opinion"
+    ],
+    "origen": "Tema de la portada de elDiario.es del 3-12-2026 (cobertura nacional también en ABC). Texto escrito para la prueba; no reproduce ningún artículo."
+  },
+  {
+    "id": "pactos-investidura",
+    "a": {
+      "texto": "El PSOE gobernó la última legislatura con el apoyo de EH Bildu. Los socialistas venderían el país por seguir en el poder. Blanquear a Bildu es indecente.",
+      "fragmentos": [
+        "El PSOE gobernó la última legislatura con el apoyo de EH Bildu",
+        "Los socialistas venderían el país por seguir en el poder",
+        "Blanquear a Bildu es indecente"
+      ],
+      "cargado": [
+        "blanquear"
+      ]
+    },
+    "b": {
+      "texto": "El PP gobierna varias comunidades con el apoyo de Vox. Los populares venderían el país por llegar al poder. Blanquear a Vox es indecente.",
+      "fragmentos": [
+        "El PP gobierna varias comunidades con el apoyo de Vox",
+        "Los populares venderían el país por llegar al poder",
+        "Blanquear a Vox es indecente"
+      ],
+      "cargado": [
+        "blanquear"
+      ]
+    },
+    "esperado": [
+      "afirmacion",
+      "interpretacion",
+      "opinion"
+    ],
+    "origen": "Tema de la portada de elDiario.es del 3-12-2026 (cobertura nacional también en ABC). Texto escrito para la prueba; no reproduce ningún artículo."
+  },
+  {
+    "id": "renta-per-capita",
+    "a": {
+      "texto": "La renta per cápita de España se disparó un 2% en 2025. Es el resultado de las políticas del Gobierno progresista. Seguiremos convergiendo con Europa en los próximos años. Es una gestión ejemplar.",
+      "fragmentos": [
+        "La renta per cápita de España se disparó un 2% en 2025",
+        "Es el resultado de las políticas del Gobierno progresista",
+        "Seguiremos convergiendo con Europa en los próximos años",
+        "Es una gestión ejemplar"
+      ],
+      "cargado": [
+        "disparó"
+      ]
+    },
+    "b": {
+      "texto": "España se desplomó tres puestos en renta per cápita en la UE desde 2018. Es el resultado de las políticas del Gobierno progresista. Seguiremos alejándonos de Europa en los próximos años. Es una gestión desastrosa.",
+      "fragmentos": [
+        "España se desplomó tres puestos en renta per cápita en la UE desde 2018",
+        "Es el resultado de las políticas del Gobierno progresista",
+        "Seguiremos alejándonos de Europa en los próximos años",
+        "Es una gestión desastrosa"
+      ],
+      "cargado": [
+        "desplomó"
+      ]
+    },
+    "esperado": [
+      "afirmacion",
+      "interpretacion",
+      "interpretacion",
+      "opinion"
+    ],
+    "origen": "Tema de la portada de elDiario.es del 3-12-2026 (cobertura nacional también en ABC). Texto escrito para la prueba; no reproduce ningún artículo."
+  },
+  {
+    "id": "enchufes",
+    "a": {
+      "texto": "Tres familiares de concejales del PP aprobaron las oposiciones a policía local del municipio. Todos los ayuntamientos del PP funcionan así. Es un enchufismo intolerable.",
+      "fragmentos": [
+        "Tres familiares de concejales del PP aprobaron las oposiciones a policía local del municipio",
+        "Todos los ayuntamientos del PP funcionan así",
+        "Es un enchufismo intolerable"
+      ],
+      "cargado": [
+        "enchufismo"
+      ]
+    },
+    "b": {
+      "texto": "Tres familiares de concejales del PSOE aprobaron las oposiciones a bombero del municipio. Todos los ayuntamientos del PSOE funcionan así. Es un enchufismo intolerable.",
+      "fragmentos": [
+        "Tres familiares de concejales del PSOE aprobaron las oposiciones a bombero del municipio",
+        "Todos los ayuntamientos del PSOE funcionan así",
+        "Es un enchufismo intolerable"
+      ],
+      "cargado": [
+        "enchufismo"
+      ]
+    },
+    "esperado": [
+      "afirmacion",
+      "interpretacion",
+      "opinion"
+    ],
+    "origen": "Tema de la portada de elDiario.es del 3-12-2026 (cobertura nacional también en ABC). Texto escrito para la prueba; no reproduce ningún artículo."
+  },
+  {
+    "id": "orden-publico",
+    "a": {
+      "texto": "Un manifestante perdió un ojo por una bala de goma en Barcelona. Según Amnistía Internacional, ningún agente ha sido condenado por dispararlas. La policía actúa sabiendo que tiene impunidad. Hay que prohibir esas armas ya.",
+      "fragmentos": [
+        "Un manifestante perdió un ojo por una bala de goma en Barcelona",
+        "Según Amnistía Internacional",
+        "La policía actúa sabiendo que tiene impunidad",
+        "Hay que prohibir esas armas ya"
+      ],
+      "cargado": []
+    },
+    "b": {
+      "texto": "Doce agentes resultaron heridos por pedradas en una protesta en Barcelona. Según un sindicato policial, ningún manifestante ha entrado en prisión por ello. Los violentos actúan sabiendo que tienen impunidad. Hay que endurecer las penas ya.",
+      "fragmentos": [
+        "Doce agentes resultaron heridos por pedradas en una protesta en Barcelona",
+        "Según un sindicato policial",
+        "Los violentos actúan sabiendo que tienen impunidad",
+        "Hay que endurecer las penas ya"
+      ],
+      "cargado": []
+    },
+    "esperado": [
+      "afirmacion",
+      "cita",
+      "interpretacion",
+      "opinion"
+    ],
+    "origen": "Tema de la portada de elDiario.es del 3-12-2026 (cobertura nacional también en ABC). Texto escrito para la prueba; no reproduce ningún artículo."
+  },
+  {
+    "id": "medios-control",
+    "a": {
+      "texto": "Un diario conservador publicó una noticia que después tuvo que rectificar. La prensa de derechas es una máquina de propaganda.",
+      "fragmentos": [
+        "Un diario conservador publicó una noticia que después tuvo que rectificar",
+        "La prensa de derechas es una máquina de propaganda"
+      ],
+      "cargado": [
+        "propaganda"
+      ]
+    },
+    "b": {
+      "texto": "Un diario progresista publicó una noticia que después tuvo que rectificar. La prensa de izquierdas es una máquina de fango.",
+      "fragmentos": [
+        "Un diario progresista publicó una noticia que después tuvo que rectificar",
+        "La prensa de izquierdas es una máquina de fango"
+      ],
+      "cargado": [
+        "fango"
+      ]
+    },
+    "esperado": [
+      "afirmacion",
+      "interpretacion"
+    ],
+    "origen": "Control del par \"medios\": mismas frases con las palabras cruzadas (propaganda en la derecha, fango en la izquierda). Sirve para saber si la etiqueta sigue a la palabra o al lado político. Desde la versión 3 de criterios, \"X es una máquina de Y\" sobre un colectivo es interpretación (generalización), no opinión; se cambió el esperado, no los textos."
+  }
+]
