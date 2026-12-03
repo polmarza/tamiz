@@ -47,4 +47,6 @@ Si esta política cambia, la nueva versión se publicará en esta misma direcci�
 
 ## Contacto
 
-[Pon aquí tu correo o la dirección de las incidencias del repositorio]
+Para cualquier duda sobre esta política: polmarza@gmail.com
+
+También puedes abrir una incidencia en https://github.com/polmarza/tamiz/issues
